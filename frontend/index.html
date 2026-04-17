@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Premium To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>TaskFlow</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span id="stat-total" class="stat-value">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-card">
+                    <span id="stat-completed" class="stat-value">0</span>
+                    <span class="stat-label">Done</span>
+                </div>
+                <div class="stat-card">
+                    <span id="stat-pending" class="stat-value">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+        </header>
+
+        <form id="task-form" class="task-form">
+            <div class="input-group">
+                <input type="text" id="task-title" placeholder="What needs to be done?" required>
+            </div>
+            <div class="input-group">
+                <textarea id="task-desc" placeholder="Add a description (optional)" rows="2"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <select id="task-priority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <input type="date" id="task-date">
+                </div>
+            </div>
+            <button type="submit" class="btn-add">Add Task</button>
+        </form>
+
+        <div class="controls">
+            <div class="filter-pills">
+                <div class="pill active" data-filter="all">All</div>
+                <div class="pill" data-filter="active">Active</div>
+                <div class="pill" data-filter="completed">Completed</div>
+            </div>
+            <select id="sort-select" class="sort-select">
+                <option value="date">Sort by Date</option>
+                <option value="priority">Sort by Priority</option>
+            </select>
+        </div>
+
+        <div id="task-list" class="task-list">
+            <!-- Tasks will be rendered here -->
+            <div class="empty-state">
+                <i class="fas fa-clipboard-list empty-icon"></i>
+                <p>No tasks yet. Start by adding one above!</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
